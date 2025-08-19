@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Convite de Casamento — Beatris & Adriano</title>
+  <meta name="description" content="Site de casamento com RSVP, lista de presentes e informações do evento." />
+  <!-- Fonte opcional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Variáveis do tema (fácil trocar) ===== */
+    :root{
+      --primary:#8C4A3C; /* terracota */
+      --bg:#FFFFFF;
+      --ink:#1F1F1F;
+      --muted:#6B7280;
+      --card:#FFFFFF;
+      --radius:16px;
+      --shadow:0 10px 25px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1040px;margin:0 auto;padding:0 20px}
+
+    /* ===== Navbar ===== */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+    .nav-inner{height:64px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;letter-spacing:.3px}
+    .nav-links{display:none;gap:18px;font-size:14px}
+    @media(min-width:768px){.nav-links{display:flex}}
+    .cta{background:var(--primary);color:#fff;padding:10px 16px;border-radius:999px;border:0;cursor:pointer}
+
+    /* ===== Hero ===== */
+    .hero{position:relative;overflow:hidden}
+    .hero .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.25;z-index:-1}
+    .blob.a{width:40rem;height:40rem;background:#F3E1D9;right:-18rem;top:-16rem}
+    .blob.b{width:30rem;height:30rem;background:#D9A282;left:-12rem;bottom:-12rem}
+    .hero-inner{padding:96px 0}
+    .eyebrow{letter-spacing:.25em;text-transform:uppercase;color:var(--primary);font-size:12px}
+    .title{font-family:"Playfair Display",serif;font-weight:700;line-height:1.1;font-size:44px}
+    @media(min-width:640px){.title{font-size:64px}}
+    .lead{max-width:640px;color:var(--muted);font-size:18px}
+
+    /* ===== Utilitários ===== */
+    .section{padding:56px 0}
+    .h2{font-size:30px;font-weight:700}
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:1fr}
+    @media(min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border:1px solid #eee;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card-body{padding:18px}
+    .muted{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 18px;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-link{color:var(--primary)}
+
+    /* ===== Countdown ===== */
+    .countdown{margin-top:24px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(min-width:640px){.countdown{grid-template-columns:repeat(4,1fr)}}
+    .timebox{border:1px solid #eee;background:#fff;border-radius:var(--radius);padding:18px 10px;text-align:center;box-shadow:var(--shadow)}
+    .timebox .val{font-variant-numeric:tabular-nums;display:block;font-size:30px;font-weight:700}
+    .timebox .lab{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;color:#6B7280;text-transform:uppercase}
+
+    /* ===== Form ===== */
+    form .row{display:grid;gap:12px}
+    @media(min-width:640px){form .row{grid-template-columns:1fr 1fr}}
+    input,textarea{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;font:inherit}
+    textarea{min-height:96px;resize:vertical}
+
+    /* ===== Gallery ===== */
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    @media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+    .ph{aspect-ratio:1/1;background:#f3f4f6;border-radius:14px}
+
+    /* ===== Footer ===== */
+    footer{padding:40px 0;color:#6B7280;border-top:1px solid #eee}
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Beatris <span style="color:var(--primary)">&</span> Adriano</a>
+      <nav class="nav-links">
+        <a href="#details">Detalhes</a>
+        <!-- <a href="#rsvp">RSVP</a> Removido -->
+        <a href="#schedule">Programação</a>
+        <a href="#registry">Presentes</a>
+        <!-- <a href="#gallery">Galeria</a> Remvoido -->
+        <a href="#faq">Dúvidas</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <header id="home" class="hero">
+    <div class="blob a"></div><div class="blob b"></div>
+    <div class="container hero-inner">
+      <div class="eyebrow">Save the Date</div>
+      <h1 class="title">Beatris <span style="color:var(--primary)">&</span> Adriano</h1>
+      <p class="lead">Com alegria, convidamos você para celebrar conosco. Reserve a data e venha viver esse momento especial!</p>
+      <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#rsvp" class="btn btn-primary">Confirmar Presença</a>
+        <a href="#details" class="btn btn-link">Ver detalhes →</a>
+      </div>
+      <div class="countdown" aria-label="Contagem regressiva">
+        <div class="timebox"><span class="val" id="d">00</span><span class="lab">Dias</span></div>
+        <div class="timebox"><span class="val" id="h">00</span><span class="lab">Horas</span></div>
+        <div class="timebox"><span class="val" id="m">00</span><span class="lab">Min</span></div>
+        <div class="timebox"><span class="val" id="s">00</span><span class="lab">Seg</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== DETAILS ===== -->
+  <section id="details" class="section">
+    <div class="container">
+      <h2 class="h2">Detalhes</h2>
+      <div class="grid grid-3" style="margin-top:12px">
+        <div class="card"><div class="card-body"><strong>Data</strong><div class="muted" id="dateText">06 de dezembro de 2025 às 17h</div></div></div>
+        <div class="card"><div class="card-body"><strong>Local</strong><div class="muted" id="venueText">Capela Nossa Senhora Consolata — Cafelândia, PR</div></div></div>
+        <div class="card"><div class="card-body"><strong>Recepção</strong><div class="muted">Centro de Eventos I - Aercol</div></div></div>
+      </div>
+      <div style="margin-top:14px"><a id="gcal" class="btn btn-link" href="#" target="_blank" rel="noreferrer">Adicionar ao Google Agenda</a></div>
+    </div>
+  </section>
+
+  <!-- ===== RSVP ===== Removido -->
+  <!-- <section id="rsvp" class="section" style="background:#f9f6f4">
+    <div class="container">
+      <h2 class="h2">Confirme sua presença</h2>
+      <p class="muted">Preencha seus dados. (Depois podemos integrar com Google Forms/Sheets, Formspree ou e-mail.)</p>
+      <form id="rsvpForm" class="card" style="margin-top:12px">
+        <div class="card-body">
+          <div class="row">
+            <div><label for="nome">Nome</label><input id="nome" required placeholder="Seu nome" /></div>
+            <div><label for="email">E-mail</label><input id="email" type="email" required placeholder="voce@exemplo.com" /></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <div><label for="telefone">Telefone (opcional)</label><input id="telefone" type="tel" placeholder="(xx) xxxxx-xxxx" /></div>
+            <div><label for="acomp">Acompanhantes</label><input id="acomp" type="number" min="0" max="10" value="0" /></div>
+          </div>
+          <div style="margin-top:12px"><label for="obs">Observações</label><textarea id="obs" placeholder="Deixe um recado"></textarea></div>
+          <div style="margin-top:16px"><button class="btn btn-primary" type="submit" style="width:100%">Enviar</button></div>
+          <p id="rsvpMsg" class="muted" style="margin-top:10px"></p>
+        </div>
+      </form>
+    </div>
+  </section> -->
+
+  <!-- ===== SCHEDULE ===== -->
+  <section id="schedule" class="section">
+    <div class="container">
+      <h2 class="h2">Programação</h2>
+      <div class="grid grid-3" style="margin-top:12px">
+        <div class="card"><div class="card-body"><strong>16:30 — Chegada</strong><div class="muted">Recepção dos convidados</div></div></div>
+        <div class="card"><div class="card-body"><strong>17:00 — Cerimônia</strong><div class="muted">Celebração do matrimônio</div></div></div>
+        <div class="card"><div class="card-body"><strong>18:30 — Recepção</strong><div class="muted">Jantar, música e festa</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTRY ===== -->
+  <section id="registry" class="section" style="background:#f9f6f4">
+    <div class="container">
+      <h2 class="h2">Lista de Presentes / Pix</h2>
+      <ul style="margin:18px 0 0 24px">
+        <li><a class="btn btn-link" id="gift1" href="#" target="_blank" rel="noreferrer">Lista de Presentes →</a></li>
+        <li><a class="btn btn-link" id="gift2" href="#" target="_blank" rel="noreferrer">Pix / Cotas →</a></li>
+      </ul>
+      <div class="card" style="margin-top:18px"><div class="card-body">
+        <strong>QR Code Pix</strong>
+        <div id="qrcode" style="width:360px;max-width:60vw;height:360px;border:1px dashed #e5e7eb;border-radius:24px;display:grid;place-items:center;color:#9CA3AF">
+          <img src="./assets/qrcodeAdriano.png" alt="">
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY Removido ===== -->
+  <!-- <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="h2">Galeria</h2>
+      <div class="gallery" style="margin-top:12px">
+        <div class="ph"></div><div class="ph"></div><div class="ph"></div>
+        <div class="ph"></div><div class="ph"></div><div class="ph"></div>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section" style="background:#f9f6f4">
+    <div class="container">
+      <h2 class="h2">Dúvidas Frequentes</h2>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:12px">
+        <div class="card"><div class="card-body"><strong>Quais Roupas usar?</strong><div class="muted">Use o que você se sinta bem para ficar nas fotos. Apenas evite de usar branco para não tirar o destaque da Noiva. Tampouco vestidos curtos para as mulheres, e calça jeans e camiseta para os homens.</div></div></div>
+        <div class="card"><div class="card-body"><strong>Há estacionamento?</strong><div class="muted">Sim, vagas limitadas no local.</div></div></div>
+        <div class="card"><div class="card-body"><strong>Preciso levar presente?</strong><div class="muted">Caro convidado, caso seja possível, contribua com o PIX acima no QRCODE para que os noivos possam escolher as melhores experiências possíveis.</div></div></div>
+        <div class="card"><div class="card-body"><strong>Transmissão ao vivo?</strong><div class="muted">Não haverá. Esse dia será único e especial para todos os convidados. Se faça presente nesse dias especial, pois você é especial para os Noivos.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Beatris & Adriano</div>
+      <div style="display:flex;gap:16px">
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Config inicial (edite aqui) =====
+    const BRAND = {
+      coupleA: "Beatris",
+      coupleB: "Adriano",
+      dateISO: "2025-12-06T17:00:00-03:00", // horário América/São_Paulo
+      venueName: "Capela",
+      venueCity: "Cidade, UF",
+      gifts: [
+        { label: "Lista de Presentes", href: "#" },
+        { label: "Pix / Cotas", href: "#" },
+      ],
+      instagram: "#",
+      phone: "#",
+    };
+
+    // Título / nomes
+    document.title = `Convite — ${BRAND.coupleA} & ${BRAND.coupleB}`;
+    document.querySelectorAll('.brand, header .title')?.forEach((el)=>{
+      if(el.classList.contains('brand')) el.innerHTML = `${BRAND.coupleA} <span style="color:var(--primary)">&</span> ${BRAND.coupleB}`;
+      if(el.classList.contains('title')) el.innerHTML = `${BRAND.coupleA} <span style="color:var(--primary)">&</span> ${BRAND.coupleB}`;
+    });
+
+    // Detalhes / data / local
+    const eventDate = new Date(BRAND.dateISO);
+    const year = eventDate.getFullYear();
+    document.getElementById('dateText').textContent = `06 de dezembro de ${year} às ${String(eventDate.getHours()).padStart(2,'0')}h`;
+    document.getElementById('venueText').textContent = `${BRAND.venueName} — ${BRAND.venueCity}`;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contagem regressiva
+    const target = eventDate.getTime();
+    function tick(){
+      const now = Date.now();
+      const delta = Math.max(0, target - now);
+      const d = Math.floor(delta / (1000*60*60*24));
+      const h = Math.floor((delta / (1000*60*60)) % 24);
+      const m = Math.floor((delta / (1000*60)) % 60);
+      const s = Math.floor((delta / 1000) % 60);
+      document.getElementById('d').textContent = String(d).padStart(2,'0');
+      document.getElementById('h').textContent = String(h).padStart(2,'0');
+      document.getElementById('m').textContent = String(m).padStart(2,'0');
+      document.getElementById('s').textContent = String(s).padStart(2,'0');
+    }
+    tick(); setInterval(tick, 1000);
+
+    // RSVP (apenas demonstração)
+    document.getElementById('rsvpForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = {
+        nome: document.getElementById('nome').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        telefone: document.getElementById('telefone').value.trim(),
+        acomp: document.getElementById('acomp').value.trim(),
+        obs: document.getElementById('obs').value.trim(),
+      };
+      // TODO: integrar com Google Forms/Sheets, Formspree ou back-end
+      document.getElementById('rsvpMsg').textContent = 'Obrigado! Recebemos sua confirmação.';
+      this.reset();
+    });
+
+    // Google Calendar link
+    const end = new Date(eventDate.getTime() + 2*60*60*1000);
+    function toCalStr(d){
+      const y=d.getUTCFullYear(),M=String(d.getUTCMonth()+1).padStart(2,'0'),D=String(d.getUTCDate()).padStart(2,'0');
+      const h=String(d.getUTCHours()).padStart(2,'0'),m=String(d.getUTCMinutes()).padStart(2,'0'),s=String(d.getUTCSeconds()).padStart(2,'0');
+      return `${y}${M}${D}T${h}${m}${s}Z`;
+    }
+    const gcalUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Casamento '+BRAND.coupleA+' & '+BRAND.coupleB)}&dates=${toCalStr(eventDate)}/${toCalStr(end)}&details=${encodeURIComponent('Com alegria, esperamos você!')}&location=${encodeURIComponent(BRAND.venueName+' — '+BRAND.venueCity)}`;
+    document.getElementById('gcal').href = gcalUrl;
+
+    // Links extras
+    if(BRAND.phone && BRAND.phone !== '#') document.getElementById('phone').href = `tel:${BRAND.phone}`;
+    if(BRAND.instagram && BRAND.instagram !== '#') document.getElementById('instagram').href = BRAND.instagram;
+    if(BRAND.gifts?.[0]) document.getElementById('gift1').href = BRAND.gifts[0].href;
+    if(BRAND.gifts?.[1]) document.getElementById('gift2').href = BRAND.gifts[1].href;
+  </script>
+</body>
+</html>
